@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Nội Văn Hóa & Ẩm Thực</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
+
+    :root {
+      --primary: #c1121f;
+      --primary-dark: #8d0c15;
+      --background: #fff;
+      --surface: #fff5f5;
+      --text: #1d1d1f;
+      --muted: #5c5c5c;
+      --border: rgba(193, 18, 31, 0.2);
+      --radius: 18px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 12px;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .label {
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0.5rem;
+    }
+
+    .site-header {
+      background: var(--primary);
+      color: #fff;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-actions {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .site-header nav {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .site-header nav a {
+      color: #fff;
+      font-weight: 500;
+      padding-bottom: 0.15rem;
+      border-bottom: 2px solid transparent;
+    }
+    .site-header nav a:hover {
+      border-color: #fff;
+    }
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+    .lang-switch label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .lang-switch select {
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #fff;
+      cursor: pointer;
+    }
+    .lang-switch select:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .branding h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin: 0.2rem 0;
+    }
+    .branding p {
+      max-width: 460px;
+      margin: 0;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2rem) 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .hero {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.08);
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .hero__content h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-top: 0.5rem;
+    }
+    .hero__actions {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn--primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .btn--ghost {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+    .btn--ghost:hover {
+      background: var(--surface);
+    }
+
+    .hero__media {
+      margin: 0;
+      text-align: center;
+    }
+    .hero__media figcaption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .panel {
+      background: var(--background);
+      padding: clamp(1.5rem, 3vw, 2.8rem);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+    }
+    .panel__header {
+      max-width: 720px;
+      margin-bottom: 2rem;
+    }
+    .panel__header h2 {
+      margin: 0.5rem 0;
+      color: var(--primary);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 45px rgba(193, 18, 31, 0.18);
+    }
+    .card figure {
+      margin: 0;
+    }
+    .card div {
+      padding: 1.2rem;
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+    }
+    .card p {
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .info-block {
+      margin: 0 0 0.8rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .info-block div {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .info-block dt {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .info-block dd {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .place-list {
+      list-style: decimal-leading-zero;
+      margin: 0;
+      padding-left: 1rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .place-list li {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+    }
+    .place-list article {
+      display: grid;
+      grid-template-columns: minmax(140px, 200px) 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+    .place-list h3 {
+      margin: 0 0 0.4rem;
+      color: var(--primary);
+    }
+    .place-list p {
+      margin: 0 0 0.5rem;
+      color: var(--muted);
+    }
+    .place-list .meta {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .panel--highlight {
+      border: 2px dashed var(--primary);
+      background: #fff0f0;
+    }
+    .must-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .must-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .must-list button {
+      width: 100%;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: #fff;
+      padding: 1rem;
+      font-size: 1rem;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .must-list button:hover,
+    .must-list button.is-active {
+      border-color: var(--primary);
+      background: #ffe8e8;
+    }
+
+    .must-detail {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      min-height: 200px;
+    }
+    .must-detail h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .site-header nav,
+      .header-actions {
+        justify-content: center;
+        flex-direction: column;
+      }
+      .info-block div {
+        grid-template-columns: 1fr;
+      }
+      .place-list article {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="branding">
+      <p class="eyebrow" data-i18n="eyebrow">Hanoi Insider</p>
+      <h1 data-i18n="headerTitle">Hà Nội tinh hoa văn hóa, bừng sáng sắc đỏ</h1>
+      <p data-greeting></p>
+    </div>
+    <div class="header-actions">
+      <nav aria-label="Điều hướng chính">
+        <a href="#gioithieu" data-i18n="navIntro">Giới thiệu</a>
+        <a href="#vanhoa" data-i18n="navCulture">Di sản</a>
+        <a href="#amthuc" data-i18n="navFood">Ẩm thực</a>
+        <a href="#diadiem" data-i18n="navPlaces">Địa điểm</a>
+        <a href="#mustsee" data-i18n="navMust">Must-see</a>
+      </nav>
+      <form class="lang-switch" aria-label="Chuyển ngôn ngữ">
+        <label for="language" data-i18n="languageLabel">Ngôn ngữ</label>
+        <select id="language" name="language">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">English</option>
+          <option value="ko">한국어</option>
+        </select>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <section id="gioithieu" class="hero" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <p class="label" data-i18n="heroLabel">Khám phá thủ đô</p>
+        <h2 id="hero-title" data-i18n="heroHeading">Bản giao hưởng giữa lịch sử và nhịp sống đương đại</h2>
+        <p data-i18n="heroParagraph">
+          Hà Nội là nơi bảo tồn những lớp ký ức ngàn năm của dân tộc, đồng thời mở ra
+          những góc phố sáng tạo đáng yêu. Mỗi con phố là một câu chuyện: từ tiếng chuông
+          Nhà Thờ Lớn, mùi thơm phở nóng đến phố đi bộ nhộn nhịp mỗi cuối tuần.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#diadiem" data-i18n="heroBtnPrimary">Xem danh sách địa điểm</a>
+          <a
+            class="btn btn--ghost"
+            href="https://hanoi.gov.vn/"
+            target="_blank"
+            rel="noreferrer"
+            data-i18n="heroBtnSecondary"
+          >
+            Trang thông tin thành phố
+          </a>
+        </div>
+      </div>
+      <figure class="hero__media">
+        <img
+          src="https://vntrip.cdn.vccloud.vn/cam-nang/wp-content/uploads/2017/07/thap-rua-ve-dem.jpg"
+          alt="Tháp Rùa giữa Hồ Hoàn Kiếm"
+        />
+        <figcaption data-i18n="heroCaption">Phố cổ và Hồ Gươm - nhịp thở của Hà Nội</figcaption>
+      </figure>
+    </section>
+
+    <section id="vanhoa" class="panel" aria-labelledby="culture-title">
+      <header class="panel__header">
+        <p class="label" data-i18n="cultureLabel">Văn hóa & Di sản</p>
+        <h2 id="culture-title" data-i18n="cultureHeading">Địa danh giữ hồn Thăng Long</h2>
+        <p data-i18n="cultureIntro">
+          Từ những công trình kiến trúc Pháp châu Âu tới mái chùa rêu phong, Hà Nội là
+          hành trình của màu thời gian.
+        </p>
+      </header>
+      <div class="card-grid">
+        <article class="card">
+          <figure>
+            <img
+              src="https://asiaherotravel.com/wp-content/uploads/2018/06/Hanoi-par-Asia-Hero-Travel-12.jpg"
+              alt="Văn Miếu Quốc Tử Giám"
+            />
+            <figcaption>Văn Miếu Quốc Tử Giám</figcaption>
+          </figure>
+          <div>
+            <h3>Văn Miếu Quốc Tử Giám</h3>
+            <p data-i18n="cultureVanMieuDesc">
+              Trường đại học đầu tiên của Việt Nam, nơi lưu giữ bia tiến sĩ cổ nhất cả nước.
+            </p>
+            <dl class="info-block">
+              <div>
+                <dt data-i18n="addressLabel">Địa chỉ</dt>
+                <dd>58 Quốc Tử Giám, quận Đống Đa</dd>
+              </div>
+              <div>
+                <dt data-i18n="historyLabel">Câu chuyện</dt>
+                <dd data-i18n="cultureVanMieuStory">
+                  Dạo quanh Khuê Văn Các, ngắm chữ Hán cổ và tham gia lễ thắp hương đầu xuân.
+                </dd>
+              </div>
+              <div>
+                <dt data-i18n="hourLabel">Giờ mở cửa</dt>
+                <dd>08:00 – 17:00 (đóng cửa thứ Hai)</dd>
+              </div>
+            </dl>
+            <a href="https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_-_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m" target="_blank" rel="noreferrer">
+              Xem chi tiết
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img
+              src="https://www.nomads-travel-guide.com/wp-content/uploads/2024/07/Hanoi-Opera-House.jpg"
+              alt="Nhà hát Lớn Hà Nội"
+            />
+            <figcaption>Nhà hát Lớn Hà Nội</figcaption>
+          </figure>
+          <div>
+            <h3>Nhà hát Lớn</h3>
+            <p data-i18n="cultureOperaDesc">
+              Biểu tượng kiến trúc Tân Baroque, tâm điểm của các buổi hòa nhạc, vở ballet và sự kiện ngoại giao.
+            </p>
+            <dl class="info-block">
+              <div>
+                <dt data-i18n="addressLabel">Địa chỉ</dt>
+                <dd>01 Tràng Tiền, quận Hoàn Kiếm</dd>
+              </div>
+              <div>
+                <dt data-i18n="historyLabel">Câu chuyện</dt>
+                <dd data-i18n="cultureOperaStory">
+                  Được xây năm 1911, Nhà hát Lớn từng chứng kiến lễ Tuyên ngôn chính phủ lâm thời 1945.
+                </dd>
+              </div>
+              <div>
+                <dt data-i18n="hourLabel">Lưu ý</dt>
+                <dd data-i18n="cultureOperaHours">
+                  Tham quan nội thất theo tour buổi sáng; xem lịch biểu diễn trước khi đặt vé.
+                </dd>
+              </div>
+            </dl>
+            <a href="https://vi.wikipedia.org/wiki/Nh%C3%A0_h%C3%A1t_L%E1%BB%9Bn_H%C3%A0_N%E1%BB%99i" target="_blank" rel="noreferrer">
+              Xem chi tiết
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img
+              src="https://static.vinwonders.com/production/chua-tran-quoc-1.jpg"
+              alt="Chùa Trấn Quốc trong hoàng hôn"
+            />
+            <figcaption>Chùa Trấn Quốc bên Hồ Tây</figcaption>
+          </figure>
+          <div>
+            <h3>Chùa Trấn Quốc</h3>
+            <p data-i18n="cultureTranQuocDesc">
+              Ngôi chùa gần 1.500 năm tuổi với tháp bảo 11 tầng và vườn cây bồ đề do Ấn Độ tặng.
+            </p>
+            <dl class="info-block">
+              <div>
+                <dt data-i18n="addressLabel">Địa chỉ</dt>
+                <dd>Đường Thanh Niên, bán đảo Trúc Bạch</dd>
+              </div>
+              <div>
+                <dt data-i18n="historyLabel">Câu chuyện</dt>
+                <dd data-i18n="cultureTranQuocStory">
+                  Ghé cầu đá buổi bình minh, lắng nghe tiếng chuông chùa hòa với mặt nước Hồ Tây.
+                </dd>
+              </div>
+              <div>
+                <dt data-i18n="hourLabel">Giờ mở cửa</dt>
+                <dd>07:30 – 18:00 | Ăn mặc lịch sự khi vào chánh điện.</dd>
+              </div>
+            </dl>
+            <a href="https://vi.wikipedia.org/wiki/Ch%C3%B9a_Tr%E1%BA%A5n_Qu%E1%BB%91c" target="_blank" rel="noreferrer">
+              Xem chi tiết
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="amthuc" class="panel" aria-labelledby="food-title">
+      <header class="panel__header">
+        <p class="label" data-i18n="foodLabel">Ẩm thực biểu tượng</p>
+        <h2 id="food-title" data-i18n="foodHeading">Sắc đỏ của gia vị, trắng tinh khôi của bát phở</h2>
+        <p data-i18n="foodIntro">
+          Ẩm thực Hà Nội dung hòa vị thanh, vị béo và sự tinh tế trong từng cách chế biến.
+        </p>
+      </header>
+      <div class="card-grid">
+        <article class="card">
+          <figure>
+            <img
+              src="https://statics.vinpearl.com/pho-bo-ha-noi-7_1688008286.jpg"
+              alt="Bát phở bò Hà Nội"
+            />
+            <figcaption>Phở bò Lý Quốc Sư</figcaption>
+          </figure>
+          <div>
+            <h3>Phở bò Hà Nội</h3>
+            <p data-i18n="foodPhoDesc">
+              Sợi phở trắng, nước dùng trong, hành lá xanh và lát thịt hồng tái tạo nên bát phở chuẩn vị Bắc.
+            </p>
+            <dl class="info-block">
+              <div>
+                <dt data-i18n="addressLabel">Địa chỉ</dt>
+                <dd>Phở 10 Lý Quốc Sư · 10 Lý Quốc Sư, Hoàn Kiếm</dd>
+              </div>
+              <div>
+                <dt data-i18n="specialtyLabel">Điểm nổi bật</dt>
+                <dd data-i18n="foodPhoHighlight">
+                  Nếm thử tương ớt đỏ tự làm và topping quẩy giòn nóng.
+                </dd>
+              </div>
+            </dl>
+            <a href="https://vi.wikipedia.org/wiki/Ph%E1%BB%9F" target="_blank" rel="noreferrer">
+              Tìm hiểu thêm
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img
+              src="https://img-global.cpcdn.com/recipes/dcc8bd30ae5bc440/680x482cq70/bun-ch%E1%BA%A3-ha-n%E1%BB%99i-recipe-main-photo.jpg"
+              alt="Bún chả Hà Nội với nem và rau sống"
+            />
+            <figcaption>Bún chả ngập sắc đỏ</figcaption>
+          </figure>
+          <div>
+            <h3>Bún chả</h3>
+            <p data-i18n="foodBunChaDesc">
+              Thịt ba chỉ ướp mật mía nướng than hồng, ăn kèm bún trắng và nước chấm dầm đu đủ đỏ cam.
+            </p>
+            <dl class="info-block">
+              <div>
+                <dt data-i18n="addressLabel">Địa chỉ</dt>
+                <dd>Bún chả Hương Liên · 24 Lê Văn Hưu, Hai Bà Trưng</dd>
+              </div>
+              <div>
+                <dt data-i18n="specialtyLabel">Điểm nổi bật</dt>
+                <dd data-i18n="foodBunChaHighlight">
+                  Combo “Obama” gồm bún chả, nem hải sản và bia Hà Nội.
+                </dd>
+              </div>
+            </dl>
+            <a href="https://vi.wikipedia.org/wiki/B%C3%BAn_ch%E1%BA%A3" target="_blank" rel="noreferrer">
+              Tìm hiểu thêm
+            </a>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img
+              src="https://pic.pimg.tw/skylove0414/1562029540-3734713548_l.jpg"
+              alt="Cà phê trứng trong cốc gốm"
+            />
+            <figcaption>Cà phê trứng Giảng</figcaption>
+          </figure>
+          <div>
+            <h3>Cà phê trứng</h3>
+            <p data-i18n="foodEggCoffeeDesc">
+              Lòng đỏ đánh bông cùng sữa đặc tạo thành lớp kem trắng mịn phủ lên cà phê đen đậm.
+            </p>
+            <dl class="info-block">
+              <div>
+                <dt data-i18n="addressLabel">Địa chỉ</dt>
+                <dd>Cà phê Giảng · 39 Nguyễn Hữu Huân, Hoàn Kiếm</dd>
+              </div>
+              <div>
+                <dt data-i18n="specialtyLabel">Điểm nổi bật</dt>
+                <dd data-i18n="foodEggCoffeeHighlight">
+                  Thưởng thức phiên bản cacao trứng và matcha trứng độc đáo.
+                </dd>
+              </div>
+            </dl>
+            <a href="https://vi.wikipedia.org/wiki/C%C3%A0_ph%C3%AA_tr%E1%BB%A9ng" target="_blank" rel="noreferrer">
+              Tìm hiểu thêm
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="diadiem" class="panel" aria-labelledby="places-title">
+      <header class="panel__header">
+        <p class="label" data-i18n="placesLabel">Danh sách địa điểm</p>
+        <h2 id="places-title" data-i18n="placesHeading">Những điểm dừng chân nổi bật</h2>
+      </header>
+      <ol class="place-list">
+        <li>
+          <article>
+            <img
+              src="https://statics.vinpearl.com/pho-sach-ha-noi-2_1681404212.jpg"
+              alt="Đường sách Hà Nội"
+            />
+            <div>
+              <h3>Phố sách 19/12</h3>
+              <p data-i18n="placeBookStreetDesc">
+                Tuyến phố dành riêng cho sách với gian hàng của hơn 20 nhà xuất bản và talkshow cuối tuần.
+              </p>
+              <p class="meta" data-i18n="placeBookStreetAddress">
+                Địa chỉ: Ngõ 19/12 Lý Thường Kiệt, phường Trần Hưng Đạo.
+              </p>
+              <p class="meta" data-i18n="placeBookStreetTips">
+                Tip: Đi buổi tối để ngắm đèn trang trí đỏ – trắng và nghe trình diễn acoustic.
+              </p>
+              <a href="https://www.facebook.com/phosach19.12/" target="_blank" rel="noreferrer">Lịch sự kiện</a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article>
+            <img
+              src="https://dulich3mien.vn/wp-content/uploads/2022/05/1.jpg"
+              alt="Không gian sáng tạo tại phố bích họa Phùng Hưng"
+            />
+            <div>
+              <h3>Phố bích họa Phùng Hưng</h3>
+              <p data-i18n="placePhungHungDesc">
+                Dãy 17 bức tranh 3D dựng lại chợ Đồng Xuân, tàu điện leng keng và ký ức Hà Nội thập niên 80.
+              </p>
+              <p class="meta" data-i18n="placePhungHungAddress">
+                Địa chỉ: Dưới gầm cầu Phùng Hưng, gần chợ Đồng Xuân.
+              </p>
+              <p class="meta" data-i18n="placePhungHungTips">
+                Tip: Đi sáng sớm để chụp ảnh không người, ghé chợ mua quà lưu niệm.
+              </p>
+              <a href="https://vi.wikipedia.org/wiki/Ph%E1%BB%91_Ph%C3%B9ng_H%C6%B0ng" target="_blank" rel="noreferrer">
+                Khám phá thêm
+              </a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article>
+            <img
+              src="https://img4.thuthuatphanmem.vn/uploads/2020/05/12/hinh-anh-ho-tay-nhin-tu-tren-cao_104019266.jpg"
+              alt="Hồ Tây nhìn từ trên cao"
+            />
+            <div>
+              <h3>Hồ Tây</h3>
+              <p data-i18n="placeWestLakeDesc">
+                Hồ nước lớn nhất thủ đô với chu vi hơn 17 km, tập trung nhiều đình chùa và quán cà phê rooftop.
+              </p>
+              <p class="meta" data-i18n="placeWestLakeAddress">
+                Địa chỉ: Thuộc phường Quảng An, Nhật Tân và Xuân La.
+              </p>
+              <p class="meta" data-i18n="placeWestLakeTips">
+                Tip: Thuê SUP tại 273 Nhật Chiêu để chèo ngắm hoàng hôn đỏ tím.
+              </p>
+              <a href="https://vi.wikipedia.org/wiki/H%E1%BB%93_T%C3%A2y" target="_blank" rel="noreferrer">Bản đồ Hồ Tây</a>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <section id="mustsee" class="panel panel--highlight" aria-labelledby="must-title">
+      <header class="panel__header">
+        <p class="label" data-i18n="mustLabel">Không thể bỏ lỡ</p>
+        <h2 id="must-title" data-i18n="mustHeading">Top 3 trải nghiệm nên giới thiệu cho khách</h2>
+        <p data-i18n="mustIntro">
+          Ghi lại nhanh để gửi cho bạn bè hay du khách lần đầu đến Hà Nội.
+        </p>
+      </header>
+      <div class="must-grid">
+        <aside>
+          <ul class="must-list">
+            <li>
+              <button
+                type="button"
+                data-pin
+                data-title="Đêm phố cổ"
+                data-note="Tản bộ quanh Hồ Gươm, thưởng thức kem Tràng Tiền và xem biểu diễn nghệ thuật đường phố."
+                data-i18n="mustItem1Label"
+                data-title-key="mustItem1Title"
+                data-note-key="mustItem1Note"
+              >
+                Đêm phố cổ
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-pin
+                data-title="Tour ẩm thực đỏ - trắng"
+                data-note="Khởi động bằng phở bò, tiếp nối bún chả và kết thúc với cà phê trứng gợi vị."
+                data-i18n="mustItem2Label"
+                data-title-key="mustItem2Title"
+                data-note-key="mustItem2Note"
+              >
+                Tour ẩm thực đỏ - trắng
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-pin
+                data-title="Ngắm bình minh Hồ Tây"
+                data-note="Thuê xe đạp, dừng chân chụp ảnh tại phủ Tây Hồ và thưởng trà sen."
+                data-i18n="mustItem3Label"
+                data-title-key="mustItem3Title"
+                data-note-key="mustItem3Note"
+              >
+                Ngắm bình minh Hồ Tây
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <div class="must-detail">
+          <h3 data-highlight-title>Đêm phố cổ</h3>
+          <p data-highlight-note>
+            Tản bộ quanh Hồ Gươm, thưởng thức kem Tràng Tiền và xem biểu diễn nghệ thuật
+            đường phố.
+          </p>
+          <p class="note" data-i18n="mustNote">Nhấn vào từng trải nghiệm để cập nhật gợi ý nhanh.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footerText">
+      &copy; 2025 Hanoi Insider · Tông màu đỏ - trắng, nội dung thân thiện người dùng.
+    </p>
+  </footer>
+
+  <script>
+    const DEFAULT_LANGUAGE = "vi";
+    const STORAGE_KEY = "hanoi-language";
+
+    const greetingTarget = document.querySelector("[data-greeting]");
+    const highlightTitle = document.querySelector("[data-highlight-title]");
+    const highlightNote = document.querySelector("[data-highlight-note]");
+    const pinButtons = document.querySelectorAll("[data-pin]");
+    const languageSelect = document.querySelector("#language");
+
+    const translations = {
+      vi: {
+        eyebrow: "Hanoi Insider",
+        headerTitle: "Hà Nội tinh hoa văn hóa, bừng sáng sắc đỏ",
+        navIntro: "Giới thiệu",
+        navCulture: "Di sản",
+        navFood: "Ẩm thực",
+        navPlaces: "Địa điểm",
+        navMust: "Must-see",
+        languageLabel: "Ngôn ngữ",
+        heroLabel: "Khám phá thủ đô",
+        heroHeading: "Bản giao hưởng giữa lịch sử và nhịp sống đương đại",
+        heroParagraph:
+          "Hà Nội là nơi bảo tồn những lớp ký ức ngàn năm của dân tộc, đồng thời mở ra những góc phố sáng tạo đáng yêu. Mỗi con phố là một câu chuyện: từ tiếng chuông Nhà Thờ Lớn, mùi thơm phở nóng đến phố đi bộ nhộn nhịp mỗi cuối tuần.",
+        heroBtnPrimary: "Xem danh sách địa điểm",
+        heroBtnSecondary: "Trang thông tin thành phố",
+        heroCaption: "Phố cổ và Hồ Gươm - nhịp thở của Hà Nội",
+        cultureLabel: "Văn hóa & Di sản",
+        cultureHeading: "Địa danh giữ hồn Thăng Long",
+        cultureIntro:
+          "Từ những công trình kiến trúc Pháp châu Âu tới mái chùa rêu phong, Hà Nội là hành trình của màu thời gian.",
+        cultureVanMieuDesc:
+          "Trường đại học đầu tiên của Việt Nam, nơi lưu giữ bia tiến sĩ cổ nhất cả nước.",
+        cultureVanMieuStory:
+          "Dạo quanh Khuê Văn Các, ngắm chữ Hán cổ và tham gia lễ thắp hương đầu xuân.",
+        cultureOperaDesc:
+          "Biểu tượng kiến trúc Tân Baroque, tâm điểm của các buổi hòa nhạc, vở ballet và sự kiện ngoại giao.",
+        cultureOperaStory:
+          "Được xây năm 1911, Nhà hát Lớn từng chứng kiến lễ Tuyên ngôn chính phủ lâm thời 1945.",
+        cultureOperaHours: "Tham quan nội thất theo tour buổi sáng; xem lịch biểu diễn trước khi đặt vé.",
+        cultureTranQuocDesc:
+          "Ngôi chùa gần 1.500 năm tuổi với tháp bảo 11 tầng và vườn cây bồ đề do Ấn Độ tặng.",
+        cultureTranQuocStory:
+          "Ghé cầu đá buổi bình minh, lắng nghe tiếng chuông chùa hòa với mặt nước Hồ Tây.",
+        foodLabel: "Ẩm thực biểu tượng",
+        foodHeading: "Sắc đỏ của gia vị, trắng tinh khôi của bát phở",
+        foodIntro: "Ẩm thực Hà Nội dung hòa vị thanh, vị béo và sự tinh tế trong từng cách chế biến.",
+        foodPhoDesc:
+          "Sợi phở trắng, nước dùng trong, hành lá xanh và lát thịt hồng tái tạo nên bát phở chuẩn vị Bắc.",
+        foodPhoHighlight: "Nếm thử tương ớt đỏ tự làm và topping quẩy giòn nóng.",
+        foodBunChaDesc:
+          "Thịt ba chỉ ướp mật mía nướng than hồng, ăn kèm bún trắng và nước chấm dầm đu đủ đỏ cam.",
+        foodBunChaHighlight: "Combo “Obama” gồm bún chả, nem hải sản và bia Hà Nội.",
+        foodEggCoffeeDesc:
+          "Lòng đỏ đánh bông cùng sữa đặc tạo thành lớp kem trắng mịn phủ lên cà phê đen đậm.",
+        foodEggCoffeeHighlight: "Thưởng thức phiên bản cacao trứng và matcha trứng độc đáo.",
+        placesLabel: "Danh sách địa điểm",
+        placesHeading: "Những điểm dừng chân nổi bật",
+        placeBookStreetDesc:
+          "Tuyến phố dành riêng cho sách với gian hàng của hơn 20 nhà xuất bản và talkshow cuối tuần.",
+        placeBookStreetAddress: "Địa chỉ: Ngõ 19/12 Lý Thường Kiệt, phường Trần Hưng Đạo.",
+        placeBookStreetTips: "Tip: Đi buổi tối để ngắm đèn trang trí đỏ – trắng và nghe trình diễn acoustic.",
+        placePhungHungDesc:
+          "Dãy 17 bức tranh 3D dựng lại chợ Đồng Xuân, tàu điện leng keng và ký ức Hà Nội thập niên 80.",
+        placePhungHungAddress: "Địa chỉ: Dưới gầm cầu Phùng Hưng, gần chợ Đồng Xuân.",
+        placePhungHungTips: "Tip: Đi sáng sớm để chụp ảnh không người, ghé chợ mua quà lưu niệm.",
+        placeWestLakeDesc:
+          "Hồ nước lớn nhất thủ đô với chu vi hơn 17 km, tập trung nhiều đình chùa và quán cà phê rooftop.",
+        placeWestLakeAddress: "Địa chỉ: Thuộc phường Quảng An, Nhật Tân và Xuân La.",
+        placeWestLakeTips: "Tip: Thuê SUP tại 273 Nhật Chiêu để chèo ngắm hoàng hôn đỏ tím.",
+        mustLabel: "Không thể bỏ lỡ",
+        mustHeading: "Top 3 trải nghiệm nên giới thiệu cho khách",
+        mustIntro: "Ghi lại nhanh để gửi cho bạn bè hay du khách lần đầu đến Hà Nội.",
+        mustNote: "Nhấn vào từng trải nghiệm để cập nhật gợi ý nhanh.",
+        mustItem1Label: "Đêm phố cổ",
+        mustItem1Title: "Đêm phố cổ",
+        mustItem1Note: "Tản bộ quanh Hồ Gươm, thưởng thức kem Tràng Tiền và xem biểu diễn nghệ thuật đường phố.",
+        mustItem2Label: "Tour ẩm thực đỏ - trắng",
+        mustItem2Title: "Tour ẩm thực đỏ - trắng",
+        mustItem2Note: "Khởi động bằng phở bò, tiếp nối bún chả và kết thúc với cà phê trứng gợi vị.",
+        mustItem3Label: "Ngắm bình minh Hồ Tây",
+        mustItem3Title: "Ngắm bình minh Hồ Tây",
+        mustItem3Note: "Thuê xe đạp, dừng chân chụp ảnh tại phủ Tây Hồ và thưởng trà sen.",
+        footerText: "© 2025 Hanoi Insider · Tông màu đỏ - trắng, nội dung thân thiện người dùng.",
+        addressLabel: "Địa chỉ",
+        historyLabel: "Câu chuyện",
+        hourLabel: "Giờ mở cửa",
+        specialtyLabel: "Điểm nổi bật"
+      },
+      en: {
+        eyebrow: "Hanoi Insider",
+        headerTitle: "Hanoi’s cultural heart in vibrant red & white",
+        navIntro: "Overview",
+        navCulture: "Heritage",
+        navFood: "Cuisine",
+        navPlaces: "Spots",
+        navMust: "Must-see",
+        languageLabel: "Language",
+        heroLabel: "Discover the capital",
+        heroHeading: "A symphony of history and modern rhythm",
+        heroParagraph:
+          "Hanoi safeguards millennia of memories while welcoming creative corners at every turn. Each street tells a story: cathedral bells at dawn, fragrant pho broth, and lively weekend promenades.",
+        heroBtnPrimary: "Browse highlighted spots",
+        heroBtnSecondary: "Official city portal",
+        heroCaption: "Old Quarter & Hoàn Kiếm Lake — Hanoi’s heartbeat",
+        cultureLabel: "Culture & Heritage",
+        cultureHeading: "Landmarks that preserve Thăng Long’s spirit",
+        cultureIntro:
+          "From grand French architecture to mossy pagodas, Hanoi is a timeless journey etched in brick and tile.",
+        cultureVanMieuDesc:
+          "Vietnam’s first imperial academy guarding ancient doctoral steles carved in stone.",
+        cultureVanMieuStory:
+          "Circle the Khue Van pavilion, study the Han-Nom scripts, and observe incense rituals during Tet.",
+        cultureOperaDesc:
+          "A Neo-Baroque gem hosting symphonies, ballets, and diplomatic ceremonies since the colonial era.",
+        cultureOperaStory:
+          "Completed in 1911, the Opera House witnessed the Provisional Government’s proclamation in 1945.",
+        cultureOperaHours: "Interior tours run in the morning; review the schedule before booking tickets.",
+        cultureTranQuocDesc:
+          "A 1,500-year-old lakeside pagoda with an 11-tier stupa and a Bodhi tree gifted by India.",
+        cultureTranQuocStory:
+          "Arrive at sunrise to hear temple bells echo over West Lake’s calm surface.",
+        foodLabel: "Signature cuisine",
+        foodHeading: "Bold reds from spices, pure whites from steaming pho",
+        foodIntro: "Hanoi dishes balance clarity, richness, and meticulous techniques in every bowl.",
+        foodPhoDesc:
+          "Silky rice noodles, clear broth, and blush-pink beef slices define the classic northern-style pho.",
+        foodPhoHighlight: "Pair it with house-made red chili sauce and crunchy fried dough sticks.",
+        foodBunChaDesc:
+          "Caramelized pork belly grilled over charcoal, served with vermicelli and papaya-laced dipping sauce.",
+        foodBunChaHighlight: "Order the famed “Obama combo” with spring rolls and a Hanoi beer.",
+        foodEggCoffeeDesc:
+          "Whipped egg yolk and condensed milk create a velvety white foam on strong robusta coffee.",
+        foodEggCoffeeHighlight: "Try creative spins like cocoa egg coffee or matcha egg coffee.",
+        placesLabel: "Spotlight list",
+        placesHeading: "Where every traveler should stop by",
+        placeBookStreetDesc:
+          "A pedestrian-only book street with 20+ publishers, reading corners, and weekend talks.",
+        placeBookStreetAddress: "Address: Alley 19/12 Ly Thuong Kiet, Tran Hung Dao Ward.",
+        placeBookStreetTips: "Tip: Visit after dusk for red-and-white fairy lights and acoustic sets.",
+        placePhungHungDesc:
+          "Seventeen 3D murals recreate Dong Xuan market scenes, tram bells, and Hanoi memories from the 1980s.",
+        placePhungHungAddress: "Address: Under Phung Hung viaduct, beside Dong Xuan market.",
+        placePhungHungTips: "Tip: Shoot early morning for empty backdrops, then shop the market.",
+        placeWestLakeDesc:
+          "The city’s largest lake (17 km perimeter) ringed by pagodas, lotus ponds, and rooftop cafés.",
+        placeWestLakeAddress: "Address: Spanning Quang An, Nhat Tan, and Xuan La wards.",
+        placeWestLakeTips: "Tip: Rent a SUP board at 273 Nhat Chieu to catch crimson sunsets.",
+        mustLabel: "Don’t miss",
+        mustHeading: "Top 3 experiences to share with guests",
+        mustIntro: "Save quick notes before recommending Hanoi to first-time visitors.",
+        mustNote: "Tap each experience to refresh the travel tip.",
+        mustItem1Label: "Old Quarter by night",
+        mustItem1Title: "Old Quarter by night",
+        mustItem1Note:
+          "Stroll around Hoàn Kiếm, try Tràng Tiền ice cream, and enjoy street performances.",
+        mustItem2Label: "Red & white food crawl",
+        mustItem2Title: "Red & white food crawl",
+        mustItem2Note:
+          "Start with beef pho, continue with bún chả, and wrap up with silky egg coffee.",
+        mustItem3Label: "Sunrise over West Lake",
+        mustItem3Title: "Sunrise over West Lake",
+        mustItem3Note: "Rent a bike, stop by Tây Hồ shrine for photos, and sip lotus tea.",
+        footerText: "© 2025 Hanoi Insider · Red & white palette, traveler-friendly content.",
+        addressLabel: "Address",
+        historyLabel: "Backstory",
+        hourLabel: "Hours",
+        specialtyLabel: "Highlights"
+      },
+      ko: {
+        eyebrow: "하노이 인사이더",
+        headerTitle: "문화와 미식이 어우러진 붉고 하얀 하노이",
+        navIntro: "소개",
+        navCulture: "문화유산",
+        navFood: "미식",
+        navPlaces: "명소",
+        navMust: "추천",
+        languageLabel: "언어",
+        heroLabel: "수도를 발견하다",
+        heroHeading: "역사와 현대 리듬이 어우러진 교향곡",
+        heroParagraph:
+          "하노이는 천 년의 기억을 지키면서도 골목마다 창의적인 영감을 품고 있습니다. 성당의 종소리, 김이 모락모락 나는 쌀국수, 주말마다 열리는 보행거리가 이야기를 만듭니다.",
+        heroBtnPrimary: "추천 명소 살펴보기",
+        heroBtnSecondary: "하노이 공식 포털",
+        heroCaption: "구시가지와 환끼엠 호수 · 하노이의 심장",
+        cultureLabel: "문화 & 유산",
+        cultureHeading: "탕롱의 혼을 간직한 명소",
+        cultureIntro: "프랑스풍 건축부터 이끼 낀 사찰까지, 하노이는 시간이 새겨진 여정입니다.",
+        cultureVanMieuDesc: "고대 과거 급제자 비석을 지키는 베트남 최초의 국자감입니다.",
+        cultureVanMieuStory:
+          "꾸에반각을 거닐며 한-놈 문자를 살펴보고 설날 향불 의식을 체험해 보세요.",
+        cultureOperaDesc:
+          "네오 바로크 양식의 상징으로 교향악, 발레, 외교 행사가 열리는 문화의 중심입니다.",
+        cultureOperaStory:
+          "1911년에 완공되어 1945년 임시정부 선언식의 역사적 순간을 함께했습니다.",
+        cultureOperaHours: "내부 투어는 오전에 진행되며, 관람 전 공연 일정을 확인하세요.",
+        cultureTranQuocDesc:
+          "1,500년 역사를 간직한 서호의 사찰로 11층 보탑과 인도로부터 기증받은 보리수가 있습니다.",
+        cultureTranQuocStory:
+          "동틀 녘에 방문하면 서호 물결과 함께 울리는 종소리를 들을 수 있습니다.",
+        foodLabel: "시그니처 미식",
+        foodHeading: "향신료의 붉은빛, 쌀국수의 순백",
+        foodIntro: "하노이 음식은 담백함과 풍미, 정교한 손맛이 조화를 이룹니다.",
+        foodPhoDesc: "맑은 국물과 분홍빛 소고기가 어우러진 북부 스타일의 정통 쌀국수입니다.",
+        foodPhoHighlight: "직접 만든 매콤한 칠리소스와 따끈한 꽈이(튀김 빵)를 곁들여 보세요.",
+        foodBunChaDesc:
+          "설탕과 꿀로 밑간한 삼겹살을 숯불에 구워 면과 파파야 피클 소스와 함께 먹습니다.",
+        foodBunChaHighlight:
+          "분짜·해산물 춘권·하노이 맥주가 포함된 ‘오바마 세트’를 즐겨보세요.",
+        foodEggCoffeeDesc:
+          "달걀 노른자와 연유를 거품 내 진한 로부스타 커피 위에 올린 달콤한 음료입니다.",
+        foodEggCoffeeHighlight: "코코아·말차 버전의 에그커피도 색다른 맛으로 인기입니다.",
+        placesLabel: "추천 리스트",
+        placesHeading: "여행자가 꼭 들러야 할 곳",
+        placeBookStreetDesc:
+          "20여 개 출판사가 모인 보행자 전용 거리로 주말마다 토크쇼가 열립니다.",
+        placeBookStreetAddress: "주소: 리뜨엉끼엣 거리 19/12 골목, 쩐흥다오 동.",
+        placeBookStreetTips:
+          "Tip: 밤에 방문하면 붉고 흰 조명과 어쿠스틱 공연을 즐길 수 있습니다.",
+        placePhungHungDesc:
+          "동쑤언 시장과 전차 추억을 담은 17개의 3D 벽화가 이어집니다.",
+        placePhungHungAddress: "주소: 풍흥 철교 하부, 동쑤언 시장 인근.",
+        placePhungHungTips:
+          "Tip: 이른 아침에 가면 사람 없이 사진 찍기 좋고, 시장에서 기념품을 살 수 있습니다.",
+        placeWestLakeDesc:
+          "둘레 17km의 거대한 호수로 사찰과 카페, 연꽃 연못이 줄지어 있습니다.",
+        placeWestLakeAddress: "주소: 꽝안, 냣떤, 쉬언라 동 일대.",
+        placeWestLakeTips:
+          "Tip: 냣찌우 273번지에서 SUP 보드를 빌려 붉은 노을을 감상해 보세요.",
+        mustLabel: "놓치지 마세요",
+        mustHeading: "손님에게 꼭 추천할 3가지 경험",
+        mustIntro: "첫 방문 여행자에게 소개하기 전, 간단히 메모해 두세요.",
+        mustNote: "각 경험을 눌러 여행 팁을 갱신하세요.",
+        mustItem1Label: "밤의 구시가지",
+        mustItem1Title: "밤의 구시가지",
+        mustItem1Note:
+          "환끼엠 호수 산책, 쩐띠엔 아이스크림, 거리 공연 감상까지 즐겨보세요.",
+        mustItem2Label: "레드 & 화이트 미식 투어",
+        mustItem2Title: "레드 & 화이트 미식 투어",
+        mustItem2Note:
+          "쌀국수로 시작해 분짜를 맛보고 달콤한 에그커피로 마무리하세요.",
+        mustItem3Label: "서호 일출 감상",
+        mustItem3Title: "서호 일출 감상",
+        mustItem3Note:
+          "자전거를 타고 달리며 서호 사당에 들러 사진과 연꽃차를 즐겨보세요.",
+        footerText: "© 2025 Hanoi Insider · 붉은빛과 흰빛, 누구에게나 친절한 정보.",
+        addressLabel: "주소",
+        historyLabel: "이야기",
+        hourLabel: "이용시간",
+        specialtyLabel: "하이라이트"
+      }
+    };
+
+    const greetingSets = {
+      vi: [
+        "Chào buổi sáng Hà Nội! Giữ ấm bằng sắc đỏ phở nóng nhé.",
+        "Buổi trưa rực rỡ, hãy ghé phố cổ nếm vị bún chả.",
+        "Chiều muộn dịu dàng, nhớ check-in Hồ Tây và ánh hoàng hôn đỏ.",
+        "Khi đêm xuống, Hà Nội khoác lên mình sắc đèn lung linh."
+      ],
+      en: [
+        "Good morning, Hanoi! Warm up with a steaming bowl of pho.",
+        "Midday glow — perfect time to grab bún chả in the Old Quarter.",
+        "Late afternoon calm — capture West Lake in crimson sunset light.",
+        "Night falls and Hanoi sparkles with lanterns and lake reflections."
+      ],
+      ko: [
+        "좋은 아침입니다! 뜨끈한 쌀국수로 하루를 시작해 보세요.",
+        "한낮의 활기 속에서 구시가지 분짜 맛집을 찾아보세요.",
+        "석양이 질 때 서호에 들러 붉게 물든 하늘을 담아보세요.",
+        "밤이 되면 하노이는 등불과 호수의 빛으로 반짝입니다."
+      ]
+    };
+
+    function setHighlight(button) {
+      if (!highlightTitle || !highlightNote) return;
+      pinButtons.forEach((btn) => btn.classList.remove("is-active"));
+      button.classList.add("is-active");
+      highlightTitle.textContent = button.dataset.title;
+      highlightNote.textContent = button.dataset.note;
+    }
+
+    function updateGreeting(language) {
+      if (!greetingTarget) return;
+      const hours = new Date().getHours();
+      const set = greetingSets[language] || greetingSets[DEFAULT_LANGUAGE];
+      let message = set[0];
+      if (hours >= 11 && hours < 15) message = set[1];
+      else if (hours >= 15 && hours < 19) message = set[2];
+      else if (hours >= 19) message = set[3];
+      greetingTarget.textContent = message;
+    }
+
+    function saveLanguage(lang) {
+      try {
+        localStorage.setItem(STORAGE_KEY, lang);
+      } catch (error) {
+        // Storage might be unavailable; fail silently.
+      }
+    }
+
+    function loadLanguage() {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function applyLanguage(language) {
+      const lang = translations[language] ? language : DEFAULT_LANGUAGE;
+      document.documentElement.setAttribute("lang", lang);
+
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        const key = node.dataset.i18n;
+        const value = translations[lang][key];
+        if (value) node.textContent = value;
+      });
+
+      document.querySelectorAll("[data-title-key]").forEach((node) => {
+        const titleKey = node.dataset.titleKey;
+        const noteKey = node.dataset.noteKey;
+        if (translations[lang][titleKey]) {
+          node.dataset.title = translations[lang][titleKey];
+        }
+        if (translations[lang][noteKey]) {
+          node.dataset.note = translations[lang][noteKey];
+        }
+      });
+
+      updateGreeting(lang);
+      const activeButton = document.querySelector("[data-pin].is-active") || pinButtons[0];
+      if (activeButton) setHighlight(activeButton);
+    }
+
+    if (pinButtons.length && highlightTitle && highlightNote) {
+      pinButtons.forEach((button) => {
+        button.addEventListener("click", () => setHighlight(button));
+      });
+    }
+
+    const storedLanguage = loadLanguage() || DEFAULT_LANGUAGE;
+    if (languageSelect) {
+      languageSelect.value = storedLanguage;
+      languageSelect.addEventListener("change", (event) => {
+        const lang = event.target.value;
+        saveLanguage(lang);
+        applyLanguage(lang);
+      });
+    }
+
+    applyLanguage(storedLanguage);
+  </script>
+</body>
+</html>
+
